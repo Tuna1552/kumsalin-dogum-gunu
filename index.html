@@ -1005,6 +1005,198 @@ body.gift-film-view-active .music-island,body.gift-film-playing .music-island{op
 }
 @media(prefers-reduced-motion:reduce){.gift-film-cover,.gift-film-play,.gift-film-page *{transition:none!important;animation:none!important}}
 
+
+
+/* KUMSAL — cross-device viewport and horizontal-overflow correction
+   Keeps the existing visual design; only constrains content to the viewport. */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* Use clip where supported, while keeping hidden as a Safari fallback. */
+@supports (overflow-x: clip) {
+  html,
+  body,
+  .site-shell {
+    overflow-x: clip;
+  }
+}
+
+.site-shell {
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+main,
+.view,
+.view > *,
+.page-hero,
+.page-body,
+.home,
+.home-grid,
+.home-grid > *,
+.countdown-wrap,
+.countdown-card,
+.countdown-card > *,
+.gift-film-layout,
+.gift-film-layout > *,
+.story-layout,
+.story-layout > *,
+.wish-editorial-layout,
+.wish-editorial-layout > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+img,
+video,
+iframe,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .header {
+    width: 100%;
+    min-width: 0;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: calc(100% - 56px);
+  }
+
+  .brand-name {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .brand-name small {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: normal;
+    line-height: 1.35;
+  }
+
+  .menu-trigger {
+    flex: 0 0 44px;
+  }
+
+  .menu-panel {
+    max-width: calc(100% - 24px);
+  }
+
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-copy,
+  .hero-art,
+  .page-description,
+  .page-title,
+  .count-title,
+  .count-sub {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .countdown-card {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .count-units {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+    gap: 5px;
+  }
+
+  .count-unit {
+    min-width: 0;
+    width: 100%;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  .count-unit strong,
+  .count-unit small {
+    white-space: nowrap;
+  }
+
+  .home-bottom {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .scroll-cue {
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .page-hero,
+  .page-body {
+    width: 100%;
+  }
+
+  .gift-film-layout,
+  .gift-film-theatre,
+  .song-stage,
+  .finale-shell,
+  .wish-panel,
+  .final-secret {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .header {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+    max-width: calc(100% - 52px);
+  }
+
+  .brand-name {
+    font-size: 13px;
+  }
+
+  .brand-name small {
+    font-size: 6px;
+    letter-spacing: .07em;
+  }
+
+  .menu-trigger {
+    flex-basis: 42px;
+    width: 42px;
+  }
+
+  .count-unit strong {
+    font-size: 21px;
+  }
+
+  .count-unit small {
+    font-size: 6px;
+    letter-spacing: .04em;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1718,7 +1910,7 @@ function showView(name,updateHash=true){
  }
  closeMenu();
  if(updateHash && location.hash!=="#"+name)history.pushState({view:name},"","#"+name);
- window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+ window.scrollTo({left:0,top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 navButtons.forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelector(".brand").addEventListener("click",e=>{e.preventDefault();showView("home")});
