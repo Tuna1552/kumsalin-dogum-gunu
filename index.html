@@ -1382,7 +1382,7 @@ svg {
 <section class="view" id="view-song">
  <div class="page-hero"><div class="page-kicker">HOŞUNA GİDEN BİR ŞARKI</div><h1 class="page-title">Bir şarkı, <em>bir sürü his.</em></h1><p class="page-description">Bazı şarkılar birini hatırlatır. Bu da senin için, Kumsal. Sesi açıp bu küçük anın tadını çıkarabilirsin. Aynı zamanda şarkı çaldığı esnada sitede dilediğin gibi gezebilirsin.</p></div>
  <div class="page-body"><div class="song-stage"><div class="album-art" aria-label="Sign of the Times albüm kapağı"><img src="assets/sign-of-the-times-cover.webp" alt="Sign of the Times kapak görseli"></div><div class="song-copy"><div class="page-kicker">KUMSAL'IN SEVDİĞİ BİR ŞARKI</div><h2>Sign of the Times</h2><p>Harry Styles · 2017 · 5:40</p><div class="song-inline-player">
- <button class="song-inline-toggle" id="songInlineToggle" type="button" data-music-control aria-label="Şarkıyı başlat">▶</button>
+ <button class="song-inline-toggle" id="songInlineToggle" type="button" data-music-control aria-label="Şarkıyı başlat">▶︎</button>
  <div class="song-inline-meta"><strong id="songInlineTitle">Şarkıyı başlat</strong><small id="songInlineStatus">Müzik, siteyi gezerken kesilmeden devam eder.</small></div>
  <span class="song-inline-note" aria-hidden="true">♫</span>
 </div>
@@ -1513,7 +1513,7 @@ svg {
    <span class="music-island-copy"><span class="music-island-status" id="musicKicker">MÜZİĞİ BAŞLAT</span><strong class="music-island-title">Sign of the Times</strong><span class="music-island-subtitle">Harry Styles</span></span>
    <span class="music-island-chevron" aria-hidden="true">⌃</span>
   </button>
-  <button class="music-island-compact-toggle" id="musicToggleCompact" type="button" data-music-control aria-label="Şarkıyı başlat" title="Şarkıyı başlat">▶</button>
+  <button class="music-island-compact-toggle" id="musicToggleCompact" type="button" data-music-control aria-label="Şarkıyı başlat" title="Şarkıyı başlat">▶︎</button>
   <div class="music-island-progress" aria-hidden="true"><span id="musicIslandProgress"></span></div>
  </div>
  <section class="music-island-panel" id="musicIslandPanel" aria-label="Gelişmiş müzik kontrolleri" hidden>
@@ -1531,7 +1531,7 @@ svg {
    <span id="musicDuration">5:42</span>
   </div></div>
   <div class="music-panel-controls">
-   <button class="music-island-play" id="musicToggle" type="button" data-music-control aria-label="Şarkıyı başlat" title="Şarkıyı başlat">▶</button>
+   <button class="music-island-play" id="musicToggle" type="button" data-music-control aria-label="Şarkıyı başlat" title="Şarkıyı başlat">▶︎</button>
    <span class="music-panel-status" id="musicExpandedStatus">Oynat düğmesine dokun; müzik sayfalar arasında devam etsin.</span>
    <label class="music-panel-volume" aria-label="Ses düzeyi"><span aria-hidden="true">♫</span><input class="music-volume" id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.72" aria-label="Ses düzeyi"></label>
    <button class="music-mute" id="musicMute" type="button" data-music-control aria-label="Sesi kapat" title="Sesi kapat">◖))</button>
@@ -2141,13 +2141,13 @@ backToTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:matchMedi
   dock.classList.toggle("is-playing",playing);
   if("mediaSession" in navigator){try{navigator.mediaSession.playbackState=playing?"playing":"paused"}catch(error){/* Optional browser integration. */}}
   toggles.forEach(button=>{
-   button.textContent=playing?"Ⅱ":"▶";
+   button.textContent=playing?"Ⅱ":"▶︎";
    button.setAttribute("aria-label",playing?"Şarkıyı duraklat":"Şarkıyı başlat");
    button.title=playing?"Duraklat":"Şarkıyı başlat";
   });
   kicker.textContent=playing?"ŞU AN ÇALIYOR":(hasStarted?"DURAKLATILDI":"MÜZİĞİ BAŞLAT");
   if(expandedStatus)expandedStatus.textContent=playing?"Şarkı çalıyor · diğer bölümlere geçebilirsin.":(hasStarted?"Kaldığın yerden devam etmeye hazır.":"Oynat düğmesine dokun; müzik sayfalar arasında devam etsin.");
-  if(inlineToggle){inlineToggle.textContent=playing?"Ⅱ":"▶";inlineToggle.setAttribute("aria-label",playing?"Şarkıyı duraklat":"Şarkıyı başlat")}
+  if(inlineToggle){inlineToggle.textContent=playing?"Ⅱ":"▶︎";inlineToggle.setAttribute("aria-label",playing?"Şarkıyı duraklat":"Şarkıyı başlat")}
   if(inlineTitle)inlineTitle.textContent=playing?"Şarkı çalıyor":"Şarkıyı başlat";
   if(inlineStatus)inlineStatus.textContent=playing?"Diğer bölümlere geçebilirsin; müzik devam edecek.":(hasStarted?"Dilediğin zaman kaldığın yerden devam et.":"Müzik, siteyi gezerken kesilmeden devam eder.");
   if(mute){mute.textContent=(audio.muted||audio.volume===0)?"×♫":"◖))";mute.setAttribute("aria-label",(audio.muted||audio.volume===0)?"Sesi aç":"Sesi kapat");mute.title=(audio.muted||audio.volume===0)?"Sesi aç":"Sesi kapat";}
